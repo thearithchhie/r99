@@ -98,7 +98,8 @@ class DeliverServiceValue {
 enum ShopType {
   r99(key: 'key_R99', value: 'R99'),
   r99II(key: 'key_R99_II', value: 'R99-II'),
-  wholeSale(key: 'key_whole_sale', value: 'បោះដុំ');
+  wholeSale(key: 'key_whole_sale', value: 'បោះដុំ'),
+  store1993(key: 'key_1993_store', value: '1993.store');
 
   const ShopType({required this.key, required this.value});
 
@@ -128,6 +129,13 @@ enum ShopType {
         normalized == 'បោះដុំ' ||
         normalized == wholeSale.key.toLowerCase()) {
       return wholeSale;
+    }
+    if (normalized == '1993.store' ||
+        normalized == '1993 store' ||
+        normalized == '1993store' ||
+        normalized == 'store1993' ||
+        normalized == store1993.key.toLowerCase()) {
+      return store1993;
     }
     return null;
   }

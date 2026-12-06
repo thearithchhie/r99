@@ -184,6 +184,10 @@ struct MacOSPrintTemplate {
         normalized == "whole_sale" || normalized == "បោះដុំ" || normalized == "key_whole_sale" {
       return "បោះដុំ"
     }
+    if normalized == "1993.store" || normalized == "1993 store" || normalized == "1993store" ||
+        normalized == "store1993" || normalized == "key_1993_store" {
+      return "1993.store"
+    }
     return nil
   }
 }

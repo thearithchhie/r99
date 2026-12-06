@@ -34,6 +34,7 @@ const _templates = [
   _TemplateEntry(name: 'R99 Label', shopType: ShopType.r99),
   _TemplateEntry(name: 'R99-II Label', shopType: ShopType.r99II),
   _TemplateEntry(name: 'Whole-sale Label', shopType: ShopType.wholeSale),
+  _TemplateEntry(name: '1993.store Label', shopType: ShopType.store1993),
 ];
 
 PrintTemplateData _buildPreview(ShopType shopType, _ServiceFilter filter) {
