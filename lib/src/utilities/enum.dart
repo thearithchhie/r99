@@ -99,7 +99,9 @@ enum ShopType {
   r99(key: 'key_R99', value: 'R99'),
   r99II(key: 'key_R99_II', value: 'R99-II'),
   wholeSale(key: 'key_whole_sale', value: 'បោះដុំ'),
-  store1993(key: 'key_1993_store', value: '1993.store');
+  store1993(key: 'key_1993_store', value: '1993.store'),
+  shop50100(key: 'key_50_100', value: '50-100'),
+  r99III(key: 'key_R99_III', value: 'R99-III');
 
   const ShopType({required this.key, required this.value});
 
@@ -136,6 +138,19 @@ enum ShopType {
         normalized == 'store1993' ||
         normalized == store1993.key.toLowerCase()) {
       return store1993;
+    }
+    if (normalized == '50-100' ||
+        normalized == '50 100' ||
+        normalized == '50_100' ||
+        normalized == '50100' ||
+        normalized == shop50100.key.toLowerCase()) {
+      return shop50100;
+    }
+    if (normalized == 'r99-iii' ||
+        normalized == 'r99 iii' ||
+        normalized == 'r99 3' ||
+        normalized == r99III.key.toLowerCase()) {
+      return r99III;
     }
     return null;
   }

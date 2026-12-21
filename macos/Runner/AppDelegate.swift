@@ -188,6 +188,13 @@ struct MacOSPrintTemplate {
         normalized == "store1993" || normalized == "key_1993_store" {
       return "1993.store"
     }
+    if normalized == "50-100" || normalized == "50 100" || normalized == "50_100" ||
+        normalized == "50100" || normalized == "key_50_100" {
+      return "50-100"
+    }
+    if normalized == "r99-iii" || normalized == "r99 iii" || normalized == "r99 3" || normalized == "key_r99_iii" {
+      return "R99-III"
+    }
     return nil
   }
 }
