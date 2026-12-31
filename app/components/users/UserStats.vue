@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import type { User } from '~/types/user'
+import type { ApiUser } from '~/types/user'
 
-const props = defineProps<{ users: User[] }>()
+const props = defineProps<{ users: ApiUser[] }>()
 const stats = computed(() => {
-  const count = (s: User['status']) => props.users.filter(u => u.status === s).length
+  const byStatus = (s: string) => props.users.filter(u => u.status?.toUpperCase() === s).length
+  const byRole = (r: string) => props.users.filter(u => u.role?.toUpperCase() === r).length
   return [
-    { label: 'Total users', value: props.users.length, note: 'All accounts in workspace' },
-    { label: 'Active', value: count('Active'), note: 'Can sign in' },
-    { label: 'Inactive', value: count('Inactive'), note: 'No recent sign-in' },
-    { label: 'Suspended', value: count('Suspended'), note: 'Access blocked' },
+    { label: 'Total users', value: props.users.length, note: 'All accounts' },
+    { label: 'Active', value: byStatus('ACTIVE'), note: 'Can sign in' },
+    { label: 'Inactive', value: byStatus('INACTIVE'), note: 'Access blocked' },
+    { label: 'Admins', value: byRole('ADMIN'), note: 'Full access' },
   ]
 })
 </script>

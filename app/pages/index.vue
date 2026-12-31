@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { sampleUsers } from '~/data/users'
-
 definePageMeta({ title: 'Dashboard' })
 useHead({ title: 'Dashboard · Acme Admin' })
+
+const { data } = await useUsers()
+const users = computed(() => data.value?.users ?? [])
 </script>
 
 <template>
@@ -11,7 +12,7 @@ useHead({ title: 'Dashboard · Acme Admin' })
       <h1 class="page__title">Dashboard</h1>
       <p class="page__subtitle">An overview of your workspace.</p>
     </div>
-    <UserStats :users="sampleUsers" />
+    <UserStats :users="users" />
     <UiCard class="cta">
       <div>
         <h2 class="cta__title">Manage users</h2>

@@ -1,9 +1,21 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
+  // Client-rendered admin: auth token lives in localStorage and the API is
+  // reached through a dev proxy, so render as an SPA.
+  ssr: false,
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   components: [{ path: '~/components', pathPrefix: false }],
   typescript: { strict: true },
+
+  // Forward API calls to the backend in dev. nitro strips the matched prefix,
+  // so the target includes `/api` to rebuild the original path.
+  nitro: {
+    devProxy: {
+      '/api': { target: 'http://localhost:8080/api', changeOrigin: true },
+    },
+  },
+
   app: {
     head: {
       title: 'Acme Admin',

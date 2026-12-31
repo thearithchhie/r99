@@ -1,28 +1,24 @@
 <script setup lang="ts">
-import type { UserRole, UserStatus } from '~/types/user'
-
 const search = defineModel<string>('search', { required: true })
-const role = defineModel<UserRole | 'All'>('role', { required: true })
-const status = defineModel<UserStatus | 'All'>('status', { required: true })
+const role = defineModel<string>('role', { required: true })
+const status = defineModel<string>('status', { required: true })
 
-const roleOptions: { value: UserRole | 'All'; label: string }[] = [
+const roleOptions = [
   { value: 'All', label: 'All roles' },
-  { value: 'Admin', label: 'Admin' },
-  { value: 'Manager', label: 'Manager' },
-  { value: 'User', label: 'User' },
+  { value: 'ADMIN', label: 'Admin' },
+  { value: 'STAFF', label: 'Staff' },
 ]
-const statusOptions: { value: UserStatus | 'All'; label: string }[] = [
+const statusOptions = [
   { value: 'All', label: 'All statuses' },
-  { value: 'Active', label: 'Active' },
-  { value: 'Inactive', label: 'Inactive' },
-  { value: 'Suspended', label: 'Suspended' },
+  { value: 'ACTIVE', label: 'Active' },
+  { value: 'INACTIVE', label: 'Inactive' },
 ]
 </script>
 
 <template>
   <div class="filters">
     <div class="filters__search">
-      <UiInput v-model="search" type="search" label="Search users" placeholder="Search by name or email…">
+      <UiInput v-model="search" type="search" label="Search users" placeholder="Search by name or phone…">
         <template #icon>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
         </template>

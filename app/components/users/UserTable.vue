@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import type { User, UserRole, UserStatus } from '~/types/user'
+import type { ApiUser } from '~/types/user'
 import type { BadgeVariant } from '~/types/ui'
 
-defineProps<{ users: User[] }>()
-const emit = defineEmits<{ edit: [user: User]; delete: [user: User] }>()
+defineProps<{ users: ApiUser[] }>()
+const emit = defineEmits<{ edit: [user: ApiUser]; delete: [user: ApiUser] }>()
 const formatDate = useFormatDate()
 
-const roleVariant: Record<UserRole, BadgeVariant> = { Admin: 'solid', Manager: 'secondary', User: 'outline' }
-const statusVariant: Record<UserStatus, BadgeVariant> = { Active: 'success', Inactive: 'neutral', Suspended: 'danger' }
+function roleVariant(role: string): BadgeVariant {
+  return role?.toUpperCase() === 'ADMIN' ? 'solid' : 'secondary'
+}
+function statusVariant(status: string): BadgeVariant {
+  return status?.toUpperCase() === 'ACTIVE' ? 'success' : 'neutral'
+}
 </script>
 
 <template>
@@ -17,7 +21,7 @@ const statusVariant: Record<UserStatus, BadgeVariant> = { Active: 'success', Ina
         <tr>
           <th scope="col" class="table__avatar">Avatar</th>
           <th scope="col">Name</th>
-          <th scope="col">Email</th>
+          <th scope="col">Phone</th>
           <th scope="col">Role</th>
           <th scope="col">Status</th>
           <th scope="col">Created</th>
@@ -25,14 +29,14 @@ const statusVariant: Record<UserStatus, BadgeVariant> = { Active: 'success', Ina
         </tr>
       </thead>
       <tbody>
-        <tr v-for="user in users" :key="user.id">
+        <tr v-for="user in users" :key="user.uuid">
           <td class="table__avatar"><UiAvatar :name="user.name" /></td>
           <td class="table__name">{{ user.name }}</td>
-          <td class="table__muted">{{ user.email }}</td>
-          <td><UiBadge :variant="roleVariant[user.role]">{{ user.role }}</UiBadge></td>
-          <td><UiBadge :variant="statusVariant[user.status]" dot>{{ user.status }}</UiBadge></td>
+          <td class="table__muted">{{ user.phone }}</td>
+          <td><UiBadge :variant="roleVariant(user.role)">{{ user.role }}</UiBadge></td>
+          <td><UiBadge :variant="statusVariant(user.status)" dot>{{ user.status }}</UiBadge></td>
           <td class="table__muted table__nowrap">
-            <time :datetime="user.createdAt">{{ formatDate(user.createdAt) }}</time>
+            <time :datetime="user.created_at">{{ formatDate(user.created_at) }}</time>
           </td>
           <td class="table__actions">
             <div class="table__buttons">
