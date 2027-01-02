@@ -16,7 +16,10 @@ async function onSubmit() {
     await login(phone.value, password.value)
     await navigateTo('/')
   } catch (e: unknown) {
-    error.value = e instanceof Error ? e.message : 'Incorrect phone or password.'
+    const status = (e as { statusCode?: number }).statusCode
+    error.value = status === 401
+      ? 'Incorrect phone or password.'
+      : 'Could not sign in. Check that the server is running and try again.'
   } finally {
     loading.value = false
   }

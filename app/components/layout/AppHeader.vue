@@ -50,4 +50,5 @@ const initials = computed(() => {
 @media (min-width: 640px) { .header { padding: 0 32px; } }
 @media (min-width: 1024px) { .header__menu { display: none; } }
 @media (max-width: 520px) { .header__name { display: none; } }
+@media (max-width: 420px) { .header__crumbs > :not(.header__current) { display: none; } }
 </style>

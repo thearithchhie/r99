@@ -1,0 +1,157 @@
+/*
+ * Liquid-glass look for the web. To remove it, delete this file and its line in nuxt.config.ts.
+ * `html:root` makes these rules win over the components' scoped styles.
+ * Follows the liquid-glass skill's design rules, adapted to CSS: glass only on navigation and dialogs,
+ * solid surfaces for content, and no glass stacked on glass.
+ */
+html:root {
+  --muted-foreground: #52525b;
+  --radius: 12px;
+  --radius-lg: 20px;
+
+  --glass-nav: rgb(255 255 255 / 0.55);
+  --surface: #fff;
+  --glass-control: rgb(255 255 255 / 0.6);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-shadow: 0 8px 32px rgb(31 38 135 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+/* Colour behind the glass, otherwise there is nothing to see through it. */
+html:root body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 40rem at 5% 10%, #bfdbfe 0%, transparent 60%),
+    radial-gradient(36rem 36rem at 95% 5%, #e9d5ff 0%, transparent 60%),
+    radial-gradient(44rem 44rem at 80% 95%, #a7f3d0 0%, transparent 60%),
+    radial-gradient(34rem 34rem at 15% 90%, #fecdd3 0%, transparent 60%),
+    #eef2f7;
+}
+html:root body { background: transparent; }
+html:root .login { background: transparent; }
+
+/* Navigation layer */
+html:root .sidebar,
+html:root .header {
+  background: var(--glass-nav);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-edge);
+}
+@media (min-width: 1024px) {
+  html:root .sidebar {
+    inset: 12px auto 12px 12px;
+    width: calc(var(--sidebar-width) - 12px);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+  }
+}
+
+/* Dialogs float above the page, so they are glass too. */
+html:root .dialog {
+  background: rgb(255 255 255 / 0.74);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+html:root .dialog::backdrop {
+  background: rgb(15 23 42 / 0.3);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Content layer: solid, no blur. */
+html:root .card,
+html:root .login__card {
+  background: var(--surface);
+  border: 1px solid rgb(15 23 42 / 0.08);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.06);
+}
+html:root .table tbody tr:hover td { background: rgb(15 23 42 / 0.03); }
+html:root .table td,
+html:root .table th,
+html:root .panel__toolbar,
+html:root .panel__footer { border-color: rgb(15 23 42 / 0.08); }
+
+/* Controls: translucent fills only, no second blur on top of glass. */
+html:root .field__input,
+html:root .select__control,
+html:root .btn--outline,
+html:root .btn--destructive {
+  background: var(--glass-control);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+html:root .field__input,
+html:root .select__control,
+html:root .btn--outline { border-color: rgb(15 23 42 / 0.12); }
+html:root .btn--outline:hover:not(:disabled) { background: rgb(255 255 255 / 0.9); }
+html:root .btn--destructive:hover:not(:disabled) { background: #fef2f2; }
+html:root .btn { border-radius: 999px; }
+html:root .btn:active:not(:disabled) { transform: scale(0.97); }
+
+/* Sidebar links stay flat: a light tint on hover, a white pill for the current page. */
+html:root .sidebar__link { border-radius: 999px; transition: background-color .15s; }
+/* Text on glass uses the main text colour, not grey. */
+html:root .sidebar__link,
+html:root .sidebar__section,
+html:root .sidebar__brand-text small,
+html:root .header__crumbs,
+html:root .header__name { color: var(--foreground); }
+html:root .sidebar__link:hover { background: rgb(15 23 42 / 0.05); }
+html:root .sidebar__link--active,
+html:root .sidebar__link--active:hover {
+  background: rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.06);
+}
+
+/* Solid surfaces for people who ask for them, and for browsers without blur. */
+@media (prefers-reduced-transparency: reduce) {
+  html:root {
+    --glass-nav: #fff;
+    --glass-control: #fff;
+    --glass-blur: none;
+  }
+  html:root .dialog { background: #fff; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root {
+    --glass-nav: rgb(255 255 255 / 0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root .btn:active:not(:disabled) { transform: none; }
+}
+
+/* Phones: the drawer sits over a dimmed page, so it needs a more solid fill. */
+@media (max-width: 1023.98px) {
+  html:root .sidebar { background: rgb(255 255 255 / 0.88); }
+}
+
+/* Desktop: the top bar floats like the sidebar, with the same gap, corners and top edge. */
+@media (min-width: 1024px) {
+  html:root .header {
+    top: 12px;
+    margin: 12px 12px 0;
+    padding: 0 19px; /* lines the breadcrumb up with the page title */
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+  }
+}
+
+/* Desktop: page content uses the full width, with the same left and right edges as the top bar. */
+@media (min-width: 1024px) {
+  html:root .shell__content { max-width: none; padding: 24px 12px 32px; }
+  /* Page heading lines up with the breadcrumb and with the text inside the cards. */
+  html:root .page > :first-child { padding-inline: 20px; }
+}
+
+/* Keep the top bar's margin inside the page column, so short pages don't scroll. */
+@media (min-width: 1024px) {
+  html:root .shell__main { display: flow-root; }
+}

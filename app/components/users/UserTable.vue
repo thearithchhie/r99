@@ -33,7 +33,10 @@ function statusVariant(status: string): BadgeVariant {
           <td class="table__avatar"><UiAvatar :name="user.name" /></td>
           <td class="table__name">{{ user.name }}</td>
           <td class="table__muted">{{ user.phone }}</td>
-          <td><UiBadge :variant="roleVariant(user.role)">{{ user.role }}</UiBadge></td>
+          <td class="table__role">
+            <UiBadge v-if="user.role" :variant="roleVariant(user.role)">{{ user.role }}</UiBadge>
+            <span v-else class="table__muted">—</span>
+          </td>
           <td><UiBadge :variant="statusVariant(user.status)" dot>{{ user.status }}</UiBadge></td>
           <td class="table__muted table__nowrap">
             <time :datetime="user.created_at">{{ formatDate(user.created_at) }}</time>
@@ -76,4 +79,32 @@ function statusVariant(status: string): BadgeVariant {
 .table__nowrap { white-space: nowrap; }
 .table__buttons { display: flex; justify-content: flex-end; gap: 6px; }
 .table__empty { padding: 40px 20px !important; text-align: center; color: var(--muted-foreground); }
+/* Tablet and small laptop: drop "Created" so the action buttons stay on screen. */
+@media (max-width: 1180px) {
+  .table { min-width: 0; }
+  .table th:nth-child(6), .table td:nth-child(6) { display: none; }
+  .table th, .table td { padding-left: 8px; padding-right: 8px; }
+  .table__avatar { padding-left: 16px !important; width: 60px; }
+  .table__actions { padding-right: 16px !important; }
+}
+
+/* Phone and narrow tablet: one card per user instead of a wide table. */
+@media (max-width: 760px) {
+  .table, .table tbody { display: block; }
+  .table thead { display: none; }
+  .table tr {
+    display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 6px 10px;
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+  }
+  .table tbody tr:last-child { border-bottom: 0; }
+  .table td { display: block; padding: 0 !important; border: 0; min-width: 0; }
+  .table td.table__avatar { grid-column: 1; grid-row: 1 / span 2; width: auto; align-self: start; }
+  .table td.table__name { grid-column: 2 / -1; white-space: normal; overflow-wrap: anywhere; }
+  .table td:nth-child(3) { grid-column: 2 / -1; }
+  .table td.table__role { grid-column: 2; }
+  .table td:nth-child(5) { grid-column: 3; }
+  .table td.table__actions { grid-column: 2 / -1; margin-top: 4px; }
+  .table__buttons { justify-content: flex-start; }
+  .table td.table__empty { grid-column: 1 / -1; padding: 28px 0 !important; }
+}
 </style>

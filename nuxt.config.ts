@@ -3,8 +3,8 @@ export default defineNuxtConfig({
   // Client-rendered admin: auth token lives in localStorage and the API is
   // reached through a dev proxy, so render as an SPA.
   ssr: false,
-  devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  devtools: { enabled: false },
+  css: ['~/assets/css/main.css', '~/assets/css/glass.css'],
   components: [{ path: '~/components', pathPrefix: false }],
   typescript: { strict: true },
 
